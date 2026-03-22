@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELI5 - Explain Like I'm 5</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for modern minimalist icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="ph-fill ph-brain"></i>
+                <span>ELI5</span>
+            </div>
+            <div class="header-actions">
+                <div class="api-key-container">
+                    <i class="ph ph-key"></i>
+                    <input type="password" id="apiKeyInput" placeholder="Enter Groq API Key..." spellcheck="false" autocomplete="off">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            
+            <!-- Hero / Welcome State (Visible initially) -->
+            <div class="hero-section" id="heroSection">
+                <div class="interactive-illustrations">
+                    <div class="illustration-orb"><i class="ph-duotone ph-student"></i></div>
+                    <div class="illustration-orb"><i class="ph-duotone ph-lightbulb"></i></div>
+                    <div class="illustration-orb"><i class="ph-duotone ph-rocket-launch"></i></div>
+                </div>
+                
+                <div class="hero-badge">Ask Anything</div>
+                <h1 class="hero-title">Explain it like I'm <span>five</span>.</h1>
+                <p class="hero-subtitle">Enter any concept from any textbook in the world, and I'll break it down so simply, a 5-year-old could understand it.</p>
+                
+                <div class="suggestions">
+                    <button class="suggestion-chip"><i class="ph ph-atom"></i> Quantum Entanglement</button>
+                    <button class="suggestion-chip"><i class="ph ph-planet"></i> Black Holes</button>
+                    <button class="suggestion-chip"><i class="ph ph-shield-plus"></i> How vaccines work</button>
+                    <button class="suggestion-chip"><i class="ph ph-leaf"></i> Photosynthesis</button>
+                </div>
+            </div>
+
+            <!-- Results State (Hidden initially) -->
+            <div class="results-section hidden" id="resultsSection">
+                <!-- User Query Bubble -->
+                <div class="query-bubble">
+                    <div class="query-avatar">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <div class="query-text">
+                        <p id="userQueryDisplay">What is quantum physics?</p>
+                    </div>
+                </div>
+                
+                <!-- AI Explanation Bubble -->
+                <div class="explanation-container">
+                    <div class="ai-avatar-wrapper">
+                        <div class="ai-avatar">
+                            <i class="ph-fill ph-sparkle"></i>
+                        </div>
+                    </div>
+                    <div class="explanation-content">
+                        <!-- Loading State -->
+                        <div class="loading-shimmer" id="loadingIndicator">
+                            <div class="shimmer-line pulse"></div>
+                            <div class="shimmer-line pulse" style="width: 85%; animation-delay: 0.1s"></div>
+                            <div class="shimmer-line pulse" style="width: 70%; animation-delay: 0.2s"></div>
+                            <br>
+                            <div class="shimmer-line pulse" style="width: 90%; animation-delay: 0.3s"></div>
+                            <div class="shimmer-line pulse" style="width: 60%; animation-delay: 0.4s"></div>
+                        </div>
+                        
+                        <!-- Actual AI Result -->
+                        <div id="explanationText" class="hidden">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area (Fixed at bottom) -->
+        <div class="input-container">
+            <div class="input-wrapper">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" id="topicInput" placeholder="Ask about anything in the universe..." autocomplete="off">
+                <button class="submit-btn" id="submitBtn">
+                    <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+            <p class="footer-text">ELI5 uses simulated AI explanations for demonstration. Can make mistakes.</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
